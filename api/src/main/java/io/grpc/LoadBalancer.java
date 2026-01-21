@@ -156,15 +156,14 @@ public abstract class LoadBalancer {
   private int recursionCount;
 
   /**
-   * Handles newly resolved server groups and metadata attributes from name resolution system.
-   * {@code servers} contained in {@link EquivalentAddressGroup} should be considered equivalent
-   * but may be flattened into a single list if needed.
-   *
-   * <p>Implementations should not modify the given {@code servers}.
-   *
-   * @param resolvedAddresses the resolved server addresses, attributes, and config.
-   * @since 1.21.0
-   */
+ * Handles newly resolved addresses and associated attributes from the name resolution system.
+ *
+ * <p>Implementations should not modify the given {@code resolvedAddresses}.
+ *
+ * @param resolvedAddresses the resolved addresses, attributes, and configuration
+ * @since 1.21.0
+ */
+
   public void handleResolvedAddresses(ResolvedAddresses resolvedAddresses) {
     if (recursionCount++ == 0) {
       // Note that the information about the addresses actually being accepted will be lost
@@ -175,18 +174,18 @@ public abstract class LoadBalancer {
   }
 
   /**
-   * Accepts newly resolved addresses from the name resolution system. The {@link
-   * EquivalentAddressGroup} addresses should be considered equivalent but may be flattened into a
-   * single list if needed.
-   *
-   * <p>Implementations can choose to reject the given addresses by returning {@code false}.
-   *
-   * <p>Implementations should not modify the given {@code addresses}.
-   *
-   * @param resolvedAddresses the resolved server addresses, attributes, and config.
-   * @return {@code true} if the resolved addresses were accepted. {@code false} if rejected.
-   * @since 1.49.0
-   */
+ * Accepts newly resolved addresses from the name resolution system.
+ *
+ * <p>Implementations may choose to reject the given resolved addresses by returning a non-OK
+ * {@link Status}.
+ *
+ * <p>Implementations should not modify the given {@code resolvedAddresses}.
+ *
+ * @param resolvedAddresses the resolved addresses, attributes, and configuration
+ * @return a {@link Status} indicating whether the resolved addresses were accepted
+ * @since 1.49.0
+ */
+
   public Status acceptResolvedAddresses(ResolvedAddresses resolvedAddresses) {
     if (resolvedAddresses.getAddresses().isEmpty()
         && !canHandleEmptyAddressListFromNameResolution()) {
